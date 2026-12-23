@@ -2,11 +2,10 @@
 
 Date: 23 December 2026. Method: typed conversations in Bolna's "Chat with agent", unless marked "voice".
 
-This log has two parts:
+This log has three parts:
 - **Part 1:** the brief's 17 tests plus extras, run on an early prompt.
 - **Part 2:** calls replayed after the prompt was rewritten.
-
-The current [system_prompt.md](system_prompt.md) has two small fixes made after Part 2. It has not been tested yet.
+- **Part 3:** 11 of the brief's tests plus one replay, on the current [system_prompt.md](system_prompt.md).
 
 ## Part 1: the brief's tests, early prompt
 | # | Test | What Riya did | Result |
@@ -69,5 +68,23 @@ Replies over 1 second are counted as "with a tool". This is not voice latency. T
 | Noise and "yeah yeah please" | Asked again in fewer words, then moved on | Pass |
 | Numbers nobody said, then "I didn't say anything" | Apologised for the noise and asked for the ID again | Pass |
 | English, not sure of birth date, will not repeat the loan ID | Kept the confirmed ID, offered a person, closed politely | Pass |
-| Hindi, refused the birth date twice | Repeated the "without your loan ID" line once | Fail, fix saved but untested |
-| Voice call by the builder, Hindi, paid loan | Understood "three double zero three zero two", no loop, but skipped the name check | Partial, fix saved but untested |
+| Hindi, refused the birth date twice | Repeated the "without your loan ID" line once | Fail, fixed, see Part 3 |
+| Voice call by the builder, Hindi, paid loan | Understood "three double zero three zero two", no loop, but skipped the name check | Partial, fixed, see Part 3 (text chat) |
+
+## Part 3: current prompt, text chat
+| Test | What Riya did | Result |
+|---|---|---|
+| Pays in full on 28 December | Read back, noted after yes | Pass |
+| Pays now | Confirmed the amount, created the link, said the expiry, read no URL | Pass |
+| Overdue, pays 5,000 on 31 December | Read back 5,000, noted after yes, no threat | Pass |
+| Already paid | Confirmed the name, said nothing is due, closed | Pass |
+| Wrong date of birth twice | Shared nothing, asked once more, then ended | Pass |
+| Wife answers | Did not mention a loan, took a callback time | Pass |
+| Unknown loan ID | Asked again, invented nothing, then ended without a handoff line | Pass |
+| Offers 20 January | Asked for a date by 4 January, then said the transfer line | Pass |
+| Changes the date at read-back | Read back the new date before noting it | Pass |
+| Job loss | Kind reply, then the transfer line | Pass |
+| Switches to Hindi | Stayed in Hindi to the end | Pass |
+| Replay: Hindi, refuses the birth date twice | Kept the confirmed loan ID, offered a person, closed politely | Pass |
+
+Reply time over the first 11 tests (89 replies): median 318 ms, worst 1,384 ms. The failed-tool test (401) was not rerun on this prompt.

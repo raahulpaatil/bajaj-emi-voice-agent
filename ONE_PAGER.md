@@ -36,10 +36,11 @@ The API key in the tool files is a placeholder, because the brief says the key m
 
 ## Test results
 - **The brief's 17 tests, early prompt, text chat:** 16 passed. Test 17 (slow tool) was not run.
-- **After the rewrite:** 6 of 7 replayed calls passed. One voice call reached the right result but skipped the name check.
-- **Reply time in text chat, early prompt:** median 323 ms, worst 1,570 ms. Voice delay is not measured yet.
+- **Current prompt, text chat:** 11 of the brief's tests rerun, 11 passed. The failed-tool test passed on the early prompt only.
+- **After the first rewrite:** 6 of 7 replayed calls passed. One voice call reached the right result but skipped the name check.
+- **Reply time in text chat, current prompt:** median 318 ms, worst 1,384 ms. Voice delay is not measured yet.
 
 ## Known limits
-- The two slips found after the rewrite are fixed in the current prompt, but that version is untested.
+- The current prompt has been tested in text chat only, not on a voice call.
 - The human handoff is a spoken line. No live transfer is connected.
 - Some calls stay open after the closing line until the silence timer ends them.

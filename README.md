@@ -22,4 +22,4 @@ LLM: Gemma 4 26B, temperature 0.2. Speech to text: Bolna Syl. Voice: Sarvam Bulb
 To use the tools, replace `YOUR_API_KEY` in each JSON file with your own key. Never commit the real one.
 
 ## Status
-The latest prompt change is untested, and the full test set has not been rerun on it. See [evals/comparison.md](evals/comparison.md).
+On the current prompt, 11 of the brief's tests were rerun in text chat and passed. It has not been tested on a voice call. See [evals/comparison.md](evals/comparison.md).
