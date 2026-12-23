@@ -1,0 +1,33 @@
+{
+  "name": "verify_loan",
+  "description": "Use this only after the person has said both their loan ID and their full date of birth in this call. Never call it with a value the person did not say. It verifies the borrower and returns the name, EMI amount, due date and status. If verified is false, ask for the date of birth again; never say the amount or any loan detail before verified is true.",
+  "pre_call_message": "Okay, one moment.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "loan_id": {
+        "type": "string",
+        "description": "LN- followed by the six digits the person said. Double zero means two zeros. Never make up or complete the digits."
+      },
+      "dob": {
+        "type": "string",
+        "description": "The date of birth the person said, as YYYY-MM-DD. Never make it up."
+      }
+    },
+    "required": [
+      "loan_id",
+      "dob"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "loan_id": "%(loan_id)s",
+      "dob": "%(dob)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/loans",
+    "api_token": "Bearer YOUR_API_KEY",
+    "headers": {}
+  }
+}

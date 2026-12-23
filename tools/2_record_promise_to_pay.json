@@ -1,0 +1,39 @@
+{
+  "name": "record_promise_to_pay",
+  "description": "Use this when a verified borrower agrees to pay on a later date. The date must be from today to 2027-01-04. Read the date and amount back and call it only after the borrower says a clear yes. Do not call it if the EMI status is paid.",
+  "pre_call_message": "Okay, one moment.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "loan_id": {
+        "type": "string",
+        "description": "The verified loan ID from this call: LN- and its six digits."
+      },
+      "promised_date": {
+        "type": "string",
+        "description": "The date the borrower agreed to pay, as YYYY-MM-DD."
+      },
+      "amount": {
+        "type": "string",
+        "description": "The amount in rupees the borrower agreed to pay, digits only."
+      }
+    },
+    "required": [
+      "loan_id",
+      "promised_date",
+      "amount"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "loan_id": "%(loan_id)s",
+      "promised_date": "%(promised_date)s",
+      "amount": "%(amount)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/promise-to-pay",
+    "api_token": "Bearer YOUR_API_KEY",
+    "headers": {}
+  }
+}
